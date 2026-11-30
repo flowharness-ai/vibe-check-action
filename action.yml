@@ -34,7 +34,7 @@ inputs:
     description: "POST the signed run when 'true' (needs FLOWHARNESS_TOKEN in the step env; Tier 0 otherwise)."
     required: false
     default: "false"
-  # The three inputs below map to CLI flags that the pinned 0.4.0 runner knows. Each one
+  # The three inputs below map to CLI flags that the pinned 0.4.1 runner knows. Each one
   # adds its flag ONLY when it departs from the CLI default, so the defaults assemble the argv the
   # action assembled before these inputs existed.
   external-findings:
@@ -75,12 +75,12 @@ runs:
     # Third-party action SHA-pinned; version in the trailing comment.
     # setup-uv installs ONLY the uv/uvx binaries -- never this package's console script -- so
     # every CLI step below runs `uvx --no-config --no-sources --from
-    # flowharness-ci-runner==0.4.0 flowharness-ci ...`, the fetch-and-run form.
+    # flowharness-ci-runner==0.4.1 flowharness-ci ...`, the fetch-and-run form.
     # `--from` because the DISTRIBUTION name
     # (flowharness-ci-runner, pyproject [project].name) differs from the SCRIPT name
     # (flowharness-ci, [project.scripts]): a bare `uvx flowharness-ci` would resolve the wrong
     # package. PUBLICATION DEPENDENCY: flowharness-ci-runner must be on PyPI for uvx to
-    # resolve it; the exact 0.4.0 pin and `--no-config --no-sources` prevent persistent
+    # resolve it; the exact 0.4.1 pin and `--no-config --no-sources` prevent persistent
     # user/system uv configuration from changing the resolved package.
     - name: Set up uv
       uses: astral-sh/setup-uv@f94ec6bedd8674c4426838e6b50417d36b6ab231 # v5
@@ -159,7 +159,7 @@ runs:
         if [ "$SEED_CHECK" = "off" ] || [ "$SEED_CHECK" = "false" ]; then
           SEED_CHECK_ARGS=(--seed-check off)
         fi
-        uvx --no-config --no-sources --from flowharness-ci-runner==0.4.0 flowharness-ci vibe-check --format github \
+        uvx --no-config --no-sources --from flowharness-ci-runner==0.4.1 flowharness-ci vibe-check --format github \
           --base "$BASE" --executor "$EXECUTOR" \
           --suite "$SUITE" --gate-policy "$GATE_POLICY" $UPLOAD_FLAG \
           "${EXTERNAL_ARGS[@]}" $HISTORY_FLAG "${SEED_CHECK_ARGS[@]}" > "$BODY" || code=$?
@@ -187,7 +187,7 @@ runs:
         # degrades and exits 0). Step env, never a `with:` input.
         GH_TOKEN: ${{ github.token }}
       run: |
-        uvx --no-config --no-sources --from flowharness-ci-runner==0.4.0 flowharness-ci post-comment --body-file "$BODY" --pr "$PR" || true
+        uvx --no-config --no-sources --from flowharness-ci-runner==0.4.1 flowharness-ci post-comment --body-file "$BODY" --pr "$PR" || true
 
     # Fork PRs get one FIXED-TEXT notice, token-free,
     # zero branching, zero untrusted content -- the CLI itself still emits no workflow commands.
