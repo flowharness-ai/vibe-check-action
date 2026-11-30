@@ -13,14 +13,14 @@ commands from a Git repository with its agent-context files tracked. First initi
 configuration without generating another workflow or hook:
 
 ```console
-uvx --no-config --no-sources --from flowharness==0.4.0 \
+uvx --no-config --no-sources --from flowharness==0.4.1 \
   flowharness init --dir . --hook none --workflow none
 ```
 
 Then generate starter replay cases, the suite lockfile, and the starter gate policy:
 
 ```console
-uvx --no-config --no-sources --from flowharness-ci-runner==0.4.0 \
+uvx --no-config --no-sources --from flowharness-ci-runner==0.4.1 \
   flowharness-ci seed
 ```
 
@@ -32,7 +32,7 @@ case fixtures, and full Git history so the runner can resolve the merge base.
 To exercise the released local runner before opening a pull request:
 
 ```console
-uvx --no-config --no-sources --from flowharness-ci-runner==0.4.0 \
+uvx --no-config --no-sources --from flowharness-ci-runner==0.4.1 \
   flowharness-ci vibe-check --base origin/main --executor replay
 ```
 
@@ -137,10 +137,10 @@ bodies or hashes, tokens, secrets, or checkout-controlled query values to that U
 
 | Surface | Released version | Embedded Python artifact |
 | --- | --- | --- |
-| Local CLI | 0.4.0 | flowharness 0.4.0 |
-| Vibe Check Action | v1.2.0 | flowharness-ci-runner 0.4.0 |
+| Local CLI | 0.4.1 | flowharness 0.4.1 |
+| Vibe Check Action | v1.2.1 | flowharness-ci-runner 0.4.1 |
 
-Vibe Check Action v1.2.0 embeds runner 0.4.0, the same release as the local setup above. Every
+Vibe Check Action v1.2.1 embeds runner 0.4.1, the same release as the local setup above. Every
 runner resolution uses an exact version pin and uv's `--no-config --no-sources` flags. Major Action
 tags make the example easy to adopt. Organizations that require immutable supply-chain inputs
 should replace `@v1` with the relevant immutable release commit SHA and SHA-pin every third-party
